@@ -1,5 +1,6 @@
 
 from fastapi import APIRouter, HTTPException, status
+from backend.app.api.dependencies import CurrentUser
 
 from backend.app.models.user import (
     UserRegister,
@@ -51,3 +52,10 @@ def login(login_data: UserLogin):
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail=str(error)
         )
+
+@router.get("/me")
+def get_me(current_user: CurrentUser):
+    """
+    Return the currently authenticated user.
+    """
+    return current_user
