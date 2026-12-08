@@ -1,0 +1,44 @@
+
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from backend.app.api.auth import router as auth_router
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    print("Starting PersonaRAG API...")
+    yield
+    print("Shutting down PersonaRAG API...")
+
+
+app = FastAPI(
+    title="PersonaRAG API",
+    description="Personalized Advanced RAG Platform",
+    version="0.1.0",
+    lifespan=lifespan
+)
+
+
+# Authentication routes
+app.include_router(auth_router)
+
+
+@app.get("/")
+async def root():
+    return {
+        "message": "Welcome to PersonaRAG API",
+        "status": "running",
+        "version": "0.1.0"
+    }
+
+
+@app.get("/health/live")
+async def health_live():
+    return {"status": "alive"}
+
+
+@app.get("/health/ready")
+async def health_ready():
+    return {"status": "ready"}
