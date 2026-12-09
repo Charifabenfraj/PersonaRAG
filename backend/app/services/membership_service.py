@@ -296,6 +296,108 @@ class MembershipService:
         return True
 
 
+    # ======================================================
+    # 5. UPDATE MEMBERSHIP STATUS
+    # ======================================================
+
+    def update_membership_status(
+        self,
+        actor_user_id: str,
+        user_id: str,
+        tenant_id: str,
+        new_status: str
+    ) -> MembershipPublic:
+        """
+        Suspend or reactivate a workspace membership.
+        """
+
+        # 1. Validate requested status
+        if new_status not in ["active", "suspended"]:
+            raise ValueError("Invalid membership status.")
+
+        # 2. Verify workspace
+        tenant = self.tenant_repository.get_by_id(tenant_id)
+
+        if tenant is None or not tenant.get("is_active", False):
+            raise ValueError("Workspace does not exist or is inactive.")
+
+        # 3. Verify actor membership
+        actor_membership = (
+            self.membership_repository.get_by_user_and_tenant(
+                actor_user_id,
+                tenant_id
+            )
+        )
+
+        if (
+            actor_membership is None
+            or actor_membership.get("status") != "active"
+        ):
+            raise PermissionError(
+                "You do not have active access to this workspace."
+            )
+
+        actor_role = actor_membership["role"]
+
+        # 4. Verify actor permissions
+        if actor_role not in ["owner", "admin"]:
+            raise PermissionError(
+                "You do not have permission to modify membership status."
+            )
+
+        # 5. Find target membership
+        target_membership = (
+            self.membership_repository.get_by_user_and_tenant(
+                user_id,
+                tenant_id
+            )
+        )
+
+        if target_membership is None:
+            raise ValueError("Target user is not a workspace member.")
+
+        target_role = target_membership["role"]
+
+        # 6. Protect owner and role hierarchy
+        if target_role == "owner":
+            raise PermissionError(
+                "The workspace owner cannot be suspended."
+            )
+
+        if actor_user_id == user_id:
+            raise PermissionError(
+                "You cannot modify your own membership status."
+            )
+
+        if actor_role == "admin" and target_role != "member":
+            raise PermissionError(
+                "Admins can only modify regular members."
+            )
+
+        # 7. Update membership
+        updated_membership = (
+            self.membership_repository.update_membership(
+                str(target_membership["_id"]),
+                {
+                    "status": new_status,
+                  
+                }
+            )
+        )
+
+        if updated_membership is None:
+            raise RuntimeError("Membership status update failed.")
+
+        return MembershipPublic(
+            id=str(updated_membership["_id"]),
+            user_id=str(updated_membership["user_id"]),
+            tenant_id=str(updated_membership["tenant_id"]),
+            role=updated_membership["role"],
+            status=updated_membership["status"],
+            joined_at=updated_membership.get("joined_at"),
+            created_at=updated_membership["created_at"]
+        )
+
 
     # ======================================================
     # 3. GET USER WORKSPACES

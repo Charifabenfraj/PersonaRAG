@@ -48,3 +48,10 @@ class MembershipCreate(BaseModel):
         if not ObjectId.is_valid(value):
             raise ValueError("Invalid user ID.")
         return value
+
+
+
+class MembershipStatusUpdate(BaseModel):
+    """Request model for changing a membership status."""
+
+    status: Literal["active", "suspended"]
