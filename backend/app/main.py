@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from backend.app.api.auth import router as auth_router
 from backend.app.api.tenants import router as tenants_router
 from backend.app.api.members import router as members_router
+from backend.app.api.documents import router as documents_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -29,6 +30,8 @@ app.include_router(auth_router)
 app.include_router(tenants_router)
 
 app.include_router(members_router)
+
+app.include_router(documents_router)
 
 @app.get("/")
 async def root():

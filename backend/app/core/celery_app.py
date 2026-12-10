@@ -24,7 +24,10 @@ celery_app = Celery(
     "personarag",
     broker=f"{REDIS_URL}/{BROKER_DB}",
     backend=f"{REDIS_URL}/{BACKEND_DB}",
-    include=["backend.app.tasks.health_task"],
+    include=[
+    "backend.app.tasks.health_task",
+    "backend.app.tasks.document_task",
+],
 )
 
 celery_app.conf.update(
