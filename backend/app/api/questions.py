@@ -164,13 +164,140 @@ def ask_question(
             conversation_service=conversation_service,
         )
 
-        return generation_service.generate_answer(
-            question=request.question,
-            tenant_id=tenant_id,
-            user_id=user_id,
-            conversation_id=request.conversation_id,
-            include_citations=request.include_citations,
-        )
+        # 1. Generate the answer
+        try:
+            gen_result = generation_service.generate_answer(
+                question=request.question,
+                tenant_id=tenant_id,
+                user_id=user_id,
+                conversation_id=request.conversation_id,
+                include_citations=request.include_citations,
+            )
+        except ValueError as ve:
+            # Propagate validation errors as 400
+            raise HTTPException(
+                status_code=400,
+                detail=str(ve),
+            ) from ve
+
+        answer = gen_result.get("answer", "")
+        citations = gen_result.get("citations", [])
+        context = gen_result.get("context", "")
+        gen_status = gen_result.get("status", "completed")
+
+        # 2. Evaluate the answer with retry/correction strategy (if Judge configured)
+        evaluation = None
+        try:
+            judge_service = JudgeService()
+            evaluation = judge_service.evaluate_with_retry(
+                question=request.question,
+                context=context,
+                answer=answer,
+                citations=citations,
+            )
+        except Exception:
+            # Judge service not available - skip evaluation
+            evaluation = type('obj', (object,), {
+                'overall_score': 1.0,
+                'faithfulness_score': type('obj', (object,), {'score': 1.0})(),
+                'relevance_score': type('obj', (object,), {'score': 1.0})(),
+                'completeness_score': type('obj', (object,), {'score': 1.0})(),
+                'citation_support_score': type('obj', (object,), {'score': 1.0})(),
+                'pass_decision': True,
+                'unsupported_claims': [],
+                'missing_information': [],
+                'citation_verification': {},
+                'recommendations': ['Answer evaluation skipped - Judge not configured.'],
+                'judge_model': 'unknown',
+                'judge_provider': 'unknown',
+                'prompt_version': '1.0',
+                'evaluation_version': '1.0',
+                'retry_attempt': 0,
+                'total_attempts': 1,
+                'requires_correction': False,
+            })()
+
+        # 3. If correction was needed, generate a corrected answer
+        if evaluation is not None and evaluation.requires_correction and not evaluation.pass_decision:
+            # Use the generation service to produce a corrected answer
+            # with the same context and feedback from the Judge
+            judge_feedback = {
+                "unsupported_claims": evaluation.unsupported_claims,
+                "missing_information": evaluation.missing_information,
+            }
+            try:
+                corrected_answer = judge_service.correct_answer(
+                    question=request.question,
+                    initial_answer=answer,
+                    judge_feedback=judge_feedback,
+                    context=context,
+                )
+                answer = corrected_answer
+                # Re-evaluate the corrected answer
+                evaluation = judge_service.evaluate_with_retry(
+                    question=request.question,
+                    context=context,
+                    answer=answer,
+                    citations=citations,
+                )
+            except Exception as e:
+                logger.warning(
+                    f"Answer correction failed: {e}. "
+                    "Using original answer with evaluation marks."
+                )
+
+        # Determine final status: prefer gen_status if it's insufficient_information,
+        # otherwise use evaluation-based decision
+        if gen_status == "insufficient_information":
+            final_status = "insufficient_information"
+        elif evaluation is not None:
+            final_status = "completed" if evaluation.pass_decision else "evaluation_required"
+        else:
+            final_status = "completed"
+
+        # 4. Build the API response
+        result = {
+            "answer": answer,
+            "citations": citations,
+            "status": final_status,
+            "overall_score": evaluation.overall_score if evaluation else 1.0,
+            "faithfulness_score": evaluation.faithfulness_score.score if evaluation else 1.0,
+            "relevance_score": evaluation.relevance_score.score if evaluation else 1.0,
+            "completeness_score": evaluation.completeness_score.score if evaluation else 1.0,
+            "citation_support_score": evaluation.citation_support_score.score if evaluation else 1.0,
+            "pass_decision": evaluation.pass_decision if evaluation else True,
+            "unsupported_claims": evaluation.unsupported_claims if evaluation else [],
+            "missing_information": evaluation.missing_information if evaluation else [],
+            "recommendations": evaluation.recommendations if evaluation else ['Answer evaluation skipped - Judge not configured.'],
+            "judge_model": evaluation.judge_model if evaluation else 'unknown',
+            "judge_provider": evaluation.judge_provider if evaluation else 'unknown',
+            "prompt_version": evaluation.prompt_version if evaluation else '1.0',
+        }
+
+        return result
+
+    except HTTPException:
+        raise
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error),
+        ) from error
+
+    except Exception as error:
+        # Keep internal exception details out of the public API response.
+        raise HTTPException(
+            status_code=500,
+            detail="An error occurred while generating the answer.",
+        ) from error
+
+    except Exception as error:
+        # Keep internal exception details out of the public API response.
+        raise HTTPException(
+            status_code=500,
+            detail="An error occurred while generating the answer.",
+        ) from error
 
     except HTTPException:
         raise

@@ -27,6 +27,11 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: str | None = None
     GEMINI_MODEL: str = "gemini-3.8-flash"
 
+    # Judge Evaluation
+    JUDGE_API_KEY: str | None = None
+    JUDGE_MODEL: str = "gemini-1.5-flash"
+    JUDGE_PROVIDER: str = "google"
+
     # Document storage
     DOCUMENT_STORAGE_ROOT: Path = Path("D:/PersonaRAG_Storage")
 
