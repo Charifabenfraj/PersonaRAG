@@ -1,8 +1,8 @@
 
-from typing import Annotated
+from typing import Annotated, Optional, List
 
 import jwt
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, status, Query
 from fastapi.security import OAuth2PasswordBearer
 
 from backend.app.core.security import decode_access_token
@@ -70,16 +70,21 @@ CurrentUser = Annotated[
 from backend.app.services.membership_service import MembershipService
 
 
-
 def get_current_tenant_membership(
     tenant_id: str,
     current_user: CurrentUser,
-    required_roles: list[str] | None = None
+    required_roles: Optional[List[str]] = Query(
+        None,
+        description="Optional list of required roles for workspace access",
+    )
 ) -> dict:
     """
     Verify that the authenticated user has active access
     to the requested workspace.
     Optionally enforce required workspace roles.
+
+    The required_roles parameter is treated as an optional query parameter,
+    not a request body, to avoid OpenAPI schema pollution.
     """
 
     membership_service = MembershipService()

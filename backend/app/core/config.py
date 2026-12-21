@@ -13,10 +13,19 @@ class Settings(BaseSettings):
     MONGODB_URI: str
     MONGODB_DATABASE: str = "personarag"
 
+    # Qdrant
+    QDRANT_URL: str
+    QDRANT_API_KEY: str
+    QDRANT_COLLECTION: str = "personarag_chunks"
+
     # JWT Security
     JWT_SECRET_KEY: str
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+
+    # Gemini Generation
+    GEMINI_API_KEY: str | None = None
+    GEMINI_MODEL: str = "gemini-3.8-flash"
 
     # Document storage
     DOCUMENT_STORAGE_ROOT: Path = Path("D:/PersonaRAG_Storage")
