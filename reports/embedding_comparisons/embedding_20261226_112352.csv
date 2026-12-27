@@ -1,0 +1,4 @@
+﻿model_name,role,embedding_dimension,precision_at_1,recall_at_1,ndcg_at_1,precision_at_3,recall_at_3,ndcg_at_3,precision_at_5,recall_at_5,ndcg_at_5,precision_at_10,recall_at_10,ndcg_at_10,mrr,avg_query_encode_ms,load_time_seconds
+sentence-transformers/all-MiniLM-L6-v2,baseline,384,0.8421,0.6447,0.8947,0.4561,0.8991,0.9366,0.3053,0.9474,0.9559,0.1526,0.9474,0.9559,0.886,33.94,7.308
+sentence-transformers/all-MiniLM-L12-v2,candidate,384,0.8421,0.6447,0.8947,0.4561,0.8991,0.9324,0.3053,0.9474,0.9526,0.1526,0.9474,0.9526,0.886,25.53,203.291
+BAAI/bge-small-en-v1.5,candidate,384,0.6842,0.5526,0.7368,0.4035,0.807,0.8265,0.3053,0.9474,0.893,0.1526,0.9474,0.893,0.7912,35.0,68.797

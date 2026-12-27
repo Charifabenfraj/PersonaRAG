@@ -1,0 +1,622 @@
+{
+  "evaluation": "Precision@K and Recall@K",
+  "timestamp": "2026-12-26T10:35:36.570362+00:00",
+  "benchmark_path": "D:\\Personal_projoct\\PersonaRAG\\data\\benchmarks.jsonl",
+  "benchmark_statistics": {
+    "records_loaded": 20,
+    "records_skipped": 0,
+    "duplicates_found": 0,
+    "total_lines": 20,
+    "skipped_lines": [],
+    "error": null,
+    "validation": {
+      "is_valid": true,
+      "error_count": 0,
+      "warning_count": 0
+    }
+  },
+  "total_cases": 20,
+  "successful_cases": 20,
+  "evaluable_cases": 19,
+  "insufficient_info_cases": 1,
+  "failed_cases": 0,
+  "k_values": [
+    1,
+    3,
+    5,
+    10
+  ],
+  "retrieval_top_k": 10,
+  "precision_denominator": "Fixed K, including when fewer than K results are returned",
+  "macro_averages": {
+    "precision_at_1": 0.8947,
+    "recall_at_1": 0.8421,
+    "precision_at_3": 0.3684,
+    "recall_at_3": 1.0,
+    "precision_at_5": 0.2211,
+    "recall_at_5": 1.0,
+    "precision_at_10": 0.1105,
+    "recall_at_10": 1.0
+  },
+  "abstention_summary": {
+    "total_cases": 1,
+    "cases_with_no_chunks_retrieved": 0,
+    "cases_with_chunks_retrieved": 1
+  },
+  "results": [
+    {
+      "case_id": "bench_001",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "direct_factual",
+      "difficulty": "easy",
+      "question": "What does artificial intelligence enable?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4",
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "relevant_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_002",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "direct_factual",
+      "difficulty": "easy",
+      "question": "What is a major branch of artificial intelligence?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4",
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "relevant_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_003",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "direct_factual",
+      "difficulty": "medium",
+      "question": "What does deep learning use to learn complex patterns from large datasets?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4",
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "relevant_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_004",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "direct_factual",
+      "difficulty": "medium",
+      "question": "What do ETL pipelines extract, transform, and load?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4",
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "relevant_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_005",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "direct_factual",
+      "difficulty": "medium",
+      "question": "What helps orchestrate data workflows?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4",
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "relevant_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_006",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "direct_factual",
+      "difficulty": "easy",
+      "question": "What does information retrieval allow users to find?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4",
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "relevant_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_007",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "direct_factual",
+      "difficulty": "medium",
+      "question": "What are numerical representations called in vector databases?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "328cd2b5-d351-5844-a513-3c196bcda75a",
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "relevant_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_008",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "synthesis",
+      "difficulty": "hard",
+      "question": "How does semantic search identify documents with similar meanings?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "328cd2b5-d351-5844-a513-3c196bcda75a",
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "relevant_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4",
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "precision_at_3": 0.6667,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.2,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_009",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "direct_factual",
+      "difficulty": "easy",
+      "question": "What does a multi-tenant application serve?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "328cd2b5-d351-5844-a513-3c196bcda75a",
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "relevant_chunk_ids": [
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_010",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "direct_factual",
+      "difficulty": "hard",
+      "question": "Why must tenant identifiers be included in database queries and vector search filters?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "328cd2b5-d351-5844-a513-3c196bcda75a",
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "relevant_chunk_ids": [
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_011",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "direct_factual",
+      "difficulty": "medium",
+      "question": "What is this document designed to test?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "328cd2b5-d351-5844-a513-3c196bcda75a",
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "relevant_chunk_ids": [
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_012",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "synthesis",
+      "difficulty": "medium",
+      "question": "What are the three numbered sections in the document?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4",
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "relevant_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_013",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "synthesis",
+      "difficulty": "hard",
+      "question": "Compare how AI and data engineering concepts relate in the document.",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4",
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "relevant_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_014",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "direct_factual",
+      "difficulty": "medium",
+      "question": "What focus does data engineering have?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4",
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "relevant_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_015",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "insufficient_info",
+      "difficulty": "hard",
+      "question": "What is the company's policy on employee holidays?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4",
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "relevant_chunk_ids": [],
+      "is_insufficient_info": true,
+      "abstention_check": {
+        "no_chunks_retrieved": false,
+        "retrieved_count": 2
+      },
+      "metrics": {},
+      "error": null
+    },
+    {
+      "case_id": "bench_016",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "direct_factual",
+      "difficulty": "medium",
+      "question": "What is the first topic covered in the document after the title?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4",
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "relevant_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_017",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "synthesis",
+      "difficulty": "hard",
+      "question": "How do vector databases and semantic search work together according to the document?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "328cd2b5-d351-5844-a513-3c196bcda75a",
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "relevant_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_018",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "direct_factual",
+      "difficulty": "easy",
+      "question": "What is the document's filename?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4",
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "relevant_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_019",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "direct_factual",
+      "difficulty": "medium",
+      "question": "What kind of data does data engineering focus on according to the document?",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4",
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "relevant_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "precision_at_3": 0.3333,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.1,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    },
+    {
+      "case_id": "bench_020",
+      "tenant_id": "6b1afa37c98e50f7db993d32",
+      "category": "synthesis",
+      "difficulty": "hard",
+      "question": "Explain the relationship between the three main topics in the document.",
+      "retrieval_status": "completed",
+      "retrieved_count": 2,
+      "retrieved_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4",
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "relevant_chunk_ids": [
+        "ec401155-0903-5113-afa1-4b3f1e25aea4",
+        "328cd2b5-d351-5844-a513-3c196bcda75a"
+      ],
+      "is_insufficient_info": false,
+      "abstention_check": null,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "precision_at_3": 0.6667,
+        "recall_at_3": 1.0,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "precision_at_10": 0.2,
+        "recall_at_10": 1.0
+      },
+      "error": null
+    }
+  ]
+}

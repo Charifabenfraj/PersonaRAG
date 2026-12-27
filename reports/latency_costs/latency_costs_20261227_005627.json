@@ -1,0 +1,839 @@
+{
+  "evaluation": "Latency and Cost Evaluation",
+  "timestamp": "2026-12-27T00:56:27.492586+00:00",
+  "benchmark_path": "D:\\Personal_projoct\\PersonaRAG\\data\\benchmarks.jsonl",
+  "primary_model": "gemini-3.8-flash",
+  "fallback_model": "gemini-3.5-flash-lite",
+  "metrics": [
+    "stage_latency",
+    "retrieval_latency",
+    "generation_latency",
+    "cold_start_latency",
+    "token_usage",
+    "cost_usd",
+    "cost_projections"
+  ],
+  "pricing": {
+    "usd_per_1m_tokens": {
+      "gemini-3.8-flash": {
+        "input": 0.75,
+        "output": 3.75
+      },
+      "gemini-3.5-flash-lite": {
+        "input": 0.3,
+        "output": 2.5
+      }
+    },
+    "source": "https://aistudio.google.com/docs/pricing (retrieved 2026-12-27)"
+  },
+  "conversation_writes": false,
+  "database_writes": false,
+  "index_creates": false,
+  "retrieval_read_only": true,
+  "unit_validation": {
+    "all_passed": true,
+    "tests": [
+      {
+        "name": "percentile: median of 1..5",
+        "expected": 3,
+        "actual": 3,
+        "pass": true
+      },
+      {
+        "name": "percentile: p95 of 1..100",
+        "expected": 95,
+        "actual": 95,
+        "pass": true
+      },
+      {
+        "name": "summarize: mean of 10/20/30",
+        "expected": 20.0,
+        "actual": 20.0,
+        "pass": true
+      },
+      {
+        "name": "cost: 1M in + 1M out flash-lite = 0.30+2.50",
+        "expected": 2.8,
+        "actual": 2.8,
+        "pass": true
+      },
+      {
+        "name": "cost: 2000in+500out 3.8-flash",
+        "expected": 0.003375,
+        "actual": 0.003375,
+        "pass": true
+      },
+      {
+        "name": "cost: unknown model returns None",
+        "expected": null,
+        "actual": null,
+        "pass": true
+      }
+    ]
+  },
+  "statistics": {
+    "total_cases": 20,
+    "ok_cases": 18,
+    "error_cases": 2,
+    "wall_time_seconds": 67.9
+  },
+  "phase1_existing_reports": {
+    "reports\\chunking_experiments\\chunking_20261226_110430.json": {
+      "valid": true,
+      "timing_fields": {
+        "execution_time_seconds": {
+          "n": 4,
+          "min": 0.755,
+          "mean": 0.9,
+          "p50": 0.92,
+          "p95": 1.026,
+          "max": 1.026
+        }
+      }
+    },
+    "reports\\embedding_comparisons\\embedding_20261226_112352.json": {
+      "valid": true,
+      "timing_fields": {
+        "avg_query_encode_ms": {
+          "n": 3,
+          "min": 25.53,
+          "mean": 31.49,
+          "p50": 33.94,
+          "p95": 35.0,
+          "max": 35.0
+        },
+        "corpus_encode_time_seconds": {
+          "n": 3,
+          "min": 0.157,
+          "mean": 4.423,
+          "p50": 0.552,
+          "p95": 12.562,
+          "max": 12.562
+        },
+        "load_time_seconds": {
+          "n": 3,
+          "min": 7.308,
+          "mean": 93.132,
+          "p50": 68.797,
+          "p95": 203.291,
+          "max": 203.291
+        }
+      }
+    },
+    "reports\\generation_comparisons\\generation_20261227_004307.json": {
+      "valid": true,
+      "timing_fields": {
+        "avg_generation_ms": {
+          "n": 4,
+          "min": 2644.363,
+          "mean": 15517.55,
+          "p50": 3330.005,
+          "p95": 52966.465,
+          "max": 52966.465
+        },
+        "execution_time_seconds": {
+          "n": 4,
+          "min": 63.557,
+          "mean": 320.536,
+          "p50": 76.615,
+          "p95": 1069.344,
+          "max": 1069.344
+        },
+        "generation_ms": {
+          "n": 80,
+          "min": 1821.7,
+          "mean": 15526.115,
+          "p50": 3045.5,
+          "p95": 133071.3,
+          "max": 240410.6
+        }
+      }
+    },
+    "reports\\mrr_ndcg\\mrr_ndcg_20261226_104141.json": {
+      "valid": true,
+      "timing_fields": {}
+    },
+    "reports\\precision_recall\\precision_recall_20261226_102845.json": {
+      "valid": false
+    },
+    "reports\\precision_recall\\precision_recall_20261226_103536.json": {
+      "valid": true,
+      "timing_fields": {}
+    },
+    "reports\\reranking_comparisons\\reranking_20261226_115406.json": {
+      "valid": true,
+      "timing_fields": {
+        "execution_time_seconds": {
+          "n": 3,
+          "min": 6.282,
+          "mean": 15.222,
+          "p50": 7.556,
+          "p95": 31.829,
+          "max": 31.829
+        }
+      }
+    },
+    "reports\\retrieval_comparisons\\retrieval_20261226_113457.json": {
+      "valid": true,
+      "timing_fields": {
+        "execution_time_seconds": {
+          "n": 3,
+          "min": 4.308,
+          "mean": 9.687,
+          "p50": 11.796,
+          "p95": 12.956,
+          "max": 12.956
+        }
+      }
+    }
+  },
+  "phase2_stage_timing": {
+    "cold_start_ms": {
+      "embedding_model_load_ms": 1123.4,
+      "cross_encoder_load_ms": 0.0
+    },
+    "stage_summary": {
+      "query_understanding_ms": {
+        "n": 18,
+        "min": 0.415,
+        "mean": 0.896,
+        "p50": 0.517,
+        "p95": 1.027,
+        "max": 5.597
+      },
+      "query_rewrite_ms": {
+        "n": 18,
+        "min": 0.018,
+        "mean": 0.055,
+        "p50": 0.029,
+        "p95": 0.174,
+        "max": 0.196
+      },
+      "dense_ms": {
+        "n": 18,
+        "min": 57.754,
+        "mean": 96.62,
+        "p50": 64.307,
+        "p95": 201.866,
+        "max": 477.266
+      },
+      "sparse_ms": {
+        "n": 18,
+        "min": 41.2,
+        "mean": 60.632,
+        "p50": 44.887,
+        "p95": 66.432,
+        "max": 275.6
+      },
+      "rrf_merge_ms": {
+        "n": 18,
+        "min": 0.016,
+        "mean": 0.021,
+        "p50": 0.021,
+        "p95": 0.024,
+        "max": 0.025
+      },
+      "metadata_filter_ms": {
+        "n": 18,
+        "min": 0.003,
+        "mean": 0.005,
+        "p50": 0.005,
+        "p95": 0.006,
+        "max": 0.006
+      },
+      "rerank_ms": {
+        "n": 18,
+        "min": 139.894,
+        "mean": 343.864,
+        "p50": 151.809,
+        "p95": 168.485,
+        "max": 3605.55
+      },
+      "context_build_ms": {
+        "n": 18,
+        "min": 0.117,
+        "mean": 0.161,
+        "p50": 0.162,
+        "p95": 0.22,
+        "max": 0.225
+      },
+      "retrieval_total_ms": {
+        "n": 18,
+        "min": 252.7,
+        "mean": 502.244,
+        "p50": 265.5,
+        "p95": 677.8,
+        "max": 3963.0
+      },
+      "generation_ms": {
+        "n": 18,
+        "min": 1588.7,
+        "mean": 2340.706,
+        "p50": 2234.5,
+        "p95": 3096.1,
+        "max": 3781.1
+      },
+      "e2e_ms": {
+        "n": 18,
+        "min": 1862.7,
+        "mean": 2842.95,
+        "p50": 2491.8,
+        "p95": 4458.9,
+        "max": 6770.3
+      }
+    },
+    "per_case": [
+      {
+        "case_id": "bench_001",
+        "category": "direct_factual",
+        "stages": {
+          "query_understanding_ms": 5.596599999989849,
+          "query_rewrite_ms": 0.0351999988197349,
+          "dense_ms": 76.02789999509696,
+          "sparse_ms": 275.6001000016113,
+          "rrf_merge_ms": 0.021899999410379678,
+          "metadata_filter_ms": 0.006100002792663872,
+          "rerank_ms": 3605.5498999994597,
+          "context_build_ms": 0.15890000213403255,
+          "generation_ms": 2807.3
+        },
+        "retrieval_total_ms": 3963.0,
+        "generation_ms": 2807.3,
+        "e2e_ms": 6770.3,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 652,
+        "completion_tokens": 50,
+        "total_tokens": 702,
+        "cost_usd": 0.0003206,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided document context, artificial intelligence enables computer systems to perform tasks that normally require human intelligence [Document: 6b1afb2185ac071fd145293c, Page 1]."
+      },
+      {
+        "case_id": "bench_002",
+        "category": "direct_factual",
+        "stages": {
+          "query_understanding_ms": 0.7267000037245452,
+          "query_rewrite_ms": 0.14989999908721074,
+          "dense_ms": 201.86560000001919,
+          "sparse_ms": 43.244799999229144,
+          "rrf_merge_ms": 0.020300001779105514,
+          "metadata_filter_ms": 0.006000002031214535,
+          "rerank_ms": 154.8151000024518,
+          "context_build_ms": 0.1340000017080456,
+          "generation_ms": 1746.3
+        },
+        "retrieval_total_ms": 401.0,
+        "generation_ms": 1746.3,
+        "e2e_ms": 2147.3,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 655,
+        "completion_tokens": 46,
+        "total_tokens": 701,
+        "cost_usd": 0.0003115,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided document context, machine learning is a major branch of artificial intelligence [Document: 6b1afb2185ac071fd145293c, Page 1]."
+      },
+      {
+        "case_id": "bench_003",
+        "category": "direct_factual",
+        "stages": {
+          "query_understanding_ms": 0.4821999973501079,
+          "query_rewrite_ms": 0.026200003048870713,
+          "dense_ms": 63.383700005942956,
+          "sparse_ms": 44.09900000609923,
+          "rrf_merge_ms": 0.02510000194888562,
+          "metadata_filter_ms": 0.00530000397702679,
+          "rerank_ms": 154.06359999906272,
+          "context_build_ms": 0.17530000332044438,
+          "generation_ms": 1863.6
+        },
+        "retrieval_total_ms": 262.3,
+        "generation_ms": 1863.6,
+        "e2e_ms": 2125.9,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 659,
+        "completion_tokens": 86,
+        "total_tokens": 745,
+        "cost_usd": 0.0004127,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided document, deep learning uses neural networks with multiple layers to learn complex patterns from large datasets ([Document: 6b1afb2185ac071fd145293c | Pages: 1 | Chunk: ec401155-"
+      },
+      {
+        "case_id": "bench_004",
+        "category": "direct_factual",
+        "stages": {
+          "query_understanding_ms": 0.5174000034458004,
+          "query_rewrite_ms": 0.019899998733308166,
+          "dense_ms": 57.753500004764646,
+          "sparse_ms": 42.07170000154292,
+          "rrf_merge_ms": 0.01630000042496249,
+          "metadata_filter_ms": 0.0034000040614046156,
+          "rerank_ms": 155.00430000247434,
+          "context_build_ms": 0.16170000162674114,
+          "generation_ms": 2474.6
+        },
+        "retrieval_total_ms": 255.5,
+        "generation_ms": 2474.6,
+        "e2e_ms": 2730.1,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 657,
+        "completion_tokens": 135,
+        "total_tokens": 792,
+        "cost_usd": 0.0005346,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided document context, ETL pipelines:\n\n* **Extract:** Data from different sources ([Document: 6b1afb2185ac071fd145293c | Pages: 1]).\n* **Transform:** The extracted data into a consist"
+      },
+      {
+        "case_id": "bench_005",
+        "category": "direct_factual",
+        "stages": {
+          "query_understanding_ms": 0.4475999958231114,
+          "query_rewrite_ms": 0.017899998056236655,
+          "dense_ms": 65.50460000289604,
+          "sparse_ms": 45.8338000025833,
+          "rrf_merge_ms": 0.017599995771888644,
+          "metadata_filter_ms": 0.0036999990697950125,
+          "rerank_ms": 144.7453000000678,
+          "context_build_ms": 0.14840000221738592,
+          "generation_ms": 2113.7
+        },
+        "retrieval_total_ms": 256.7,
+        "generation_ms": 2113.7,
+        "e2e_ms": 2370.4,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 653,
+        "completion_tokens": 53,
+        "total_tokens": 706,
+        "cost_usd": 0.0003284,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided document context, **Apache Airflow** helps orchestrate data workflows.\n\n***\n\n* **Source Reference:** Document `6b1afb2185ac071fd145293c`, Page 1"
+      },
+      {
+        "case_id": "bench_006",
+        "category": "direct_factual",
+        "stages": {
+          "query_understanding_ms": 0.4461999997147359,
+          "query_rewrite_ms": 0.02710000262595713,
+          "dense_ms": 60.2736000000732,
+          "sparse_ms": 66.4318999988609,
+          "rrf_merge_ms": 0.024499997380189598,
+          "metadata_filter_ms": 0.00549999822396785,
+          "rerank_ms": 149.34090000315337,
+          "context_build_ms": 0.22029999672668055,
+          "generation_ms": 1883.3
+        },
+        "retrieval_total_ms": 276.8,
+        "generation_ms": 1883.3,
+        "e2e_ms": 2160.1,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 655,
+        "completion_tokens": 50,
+        "total_tokens": 705,
+        "cost_usd": 0.0003215,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided document context, information retrieval allows users to find relevant information in large collections of documents [Document: 6b1afb2185ac071fd145293c, Page 1]."
+      },
+      {
+        "case_id": "bench_007",
+        "category": "direct_factual",
+        "stages": {
+          "query_understanding_ms": 0.9282000028179027,
+          "query_rewrite_ms": 0.02939999831141904,
+          "dense_ms": 71.79249999899184,
+          "sparse_ms": 52.63410000043223,
+          "rrf_merge_ms": 0.022400003217626363,
+          "metadata_filter_ms": 0.005599998985417187,
+          "rerank_ms": 148.44690000609262,
+          "context_build_ms": 0.12740000238409266,
+          "generation_ms": 1588.7
+        },
+        "retrieval_total_ms": 274.0,
+        "generation_ms": 1588.7,
+        "e2e_ms": 1862.7,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 655,
+        "completion_tokens": 48,
+        "total_tokens": 703,
+        "cost_usd": 0.0003165,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided documents, numerical representations stored in vector databases are called **embeddings** [Document: 6b1afb2185ac071fd145293c | Pages: 1]."
+      },
+      {
+        "case_id": "bench_008",
+        "category": "synthesis",
+        "stages": {
+          "query_understanding_ms": 1.0267000034218654,
+          "query_rewrite_ms": 0.04780000017490238,
+          "dense_ms": 59.78759999561589,
+          "sparse_ms": 43.52739999740152,
+          "rrf_merge_ms": 0.021299994841683656,
+          "metadata_filter_ms": 0.004499997885432094,
+          "rerank_ms": 148.13400000275578,
+          "context_build_ms": 0.17240000306628644,
+          "generation_ms": 1944.7
+        },
+        "retrieval_total_ms": 252.7,
+        "generation_ms": 1944.7,
+        "e2e_ms": 2197.4,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 656,
+        "completion_tokens": 56,
+        "total_tokens": 712,
+        "cost_usd": 0.0003368,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided documents, semantic search identifies documents with similar meanings by comparing numerical representations called **embeddings** stored in vector databases ([Document: 6b1afb21"
+      },
+      {
+        "case_id": "bench_009",
+        "category": "direct_factual",
+        "stages": {
+          "query_understanding_ms": 0.789400000940077,
+          "query_rewrite_ms": 0.026399997295811772,
+          "dense_ms": 477.2658999936539,
+          "sparse_ms": 59.70119999983581,
+          "rrf_merge_ms": 0.017400001524947584,
+          "metadata_filter_ms": 0.0034999975468963385,
+          "rerank_ms": 139.89430000219727,
+          "context_build_ms": 0.12799999967683107,
+          "generation_ms": 3781.1
+        },
+        "retrieval_total_ms": 677.8,
+        "generation_ms": 3781.1,
+        "e2e_ms": 4458.9,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 655,
+        "completion_tokens": 85,
+        "total_tokens": 740,
+        "cost_usd": 0.000409,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided documents, a multi-tenant application serves multiple organizations using a shared infrastructure [Document: 6b1afb2185ac071fd145293c, Page: 1]. \n\n**Sources:**\n* Document: 6b1afb"
+      },
+      {
+        "case_id": "bench_010",
+        "category": "direct_factual",
+        "stages": {
+          "query_understanding_ms": 0.4712000009021722,
+          "query_rewrite_ms": 0.026100002287421376,
+          "dense_ms": 62.03529999766033,
+          "sparse_ms": 42.19079999893438,
+          "rrf_merge_ms": 0.015500001609325409,
+          "metadata_filter_ms": 0.0035999983083456755,
+          "rerank_ms": 156.71190000284696,
+          "context_build_ms": 0.16549999418202788,
+          "generation_ms": 2606.0
+        },
+        "retrieval_total_ms": 261.6,
+        "generation_ms": 2606.0,
+        "e2e_ms": 2867.6,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 660,
+        "completion_tokens": 184,
+        "total_tokens": 844,
+        "cost_usd": 0.000658,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided document context, tenant identifiers must be included in database queries and vector search filters to **prevent unauthorized data access** and ensure proper data isolation withi"
+      },
+      {
+        "case_id": "bench_011",
+        "category": "direct_factual",
+        "stages": {
+          "query_understanding_ms": 0.44409999827621505,
+          "query_rewrite_ms": 0.04049999552080408,
+          "dense_ms": 60.139699999126606,
+          "sparse_ms": 44.88689999561757,
+          "rrf_merge_ms": 0.018300001102034003,
+          "metadata_filter_ms": 0.0037999998312443495,
+          "rerank_ms": 168.48509999545058,
+          "context_build_ms": 0.22509999689646065,
+          "generation_ms": 2263.9
+        },
+        "retrieval_total_ms": 274.2,
+        "generation_ms": 2263.9,
+        "e2e_ms": 2538.1,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 654,
+        "completion_tokens": 88,
+        "total_tokens": 742,
+        "cost_usd": 0.0004162,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided documents, this document is designed to test the following components:\n\n* PDF-independent text extraction\n* Text cleaning\n* Profiling\n* Recursive chunking\n* MiniLM embeddings\n* M"
+      },
+      {
+        "case_id": "bench_012",
+        "category": "synthesis",
+        "stages": {
+          "query_understanding_ms": 0.8500999974785373,
+          "query_rewrite_ms": 0.05339999916031957,
+          "dense_ms": 64.30650000402238,
+          "sparse_ms": 41.200399995432235,
+          "rrf_merge_ms": 0.020899999071843922,
+          "metadata_filter_ms": 0.0045000051613897085,
+          "rerank_ms": 150.69650000077672,
+          "context_build_ms": 0.1756999990902841,
+          "generation_ms": 2234.5
+        },
+        "retrieval_total_ms": 257.3,
+        "generation_ms": 2234.5,
+        "e2e_ms": 2491.8,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 656,
+        "completion_tokens": 224,
+        "total_tokens": 880,
+        "cost_usd": 0.0007568,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided document context, there are actually four numbered sections listed in the text:\n\n1. **Artificial Intelligence** (covers machine learning and deep learning) [Document: 6b1afb2185a"
+      },
+      {
+        "case_id": "bench_013",
+        "category": "synthesis",
+        "stages": {
+          "query_understanding_ms": 0.4149999949731864,
+          "query_rewrite_ms": 0.17350000416627154,
+          "dense_ms": 69.55369999923278,
+          "sparse_ms": 53.63500000385102,
+          "rrf_merge_ms": 0.022300002456177026,
+          "metadata_filter_ms": 0.005000001692678779,
+          "rerank_ms": 157.07280000060564,
+          "context_build_ms": 0.11719999747583643,
+          "generation_ms": 3095.7
+        },
+        "retrieval_total_ms": 281.0,
+        "generation_ms": 3095.7,
+        "e2e_ms": 3376.7,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 658,
+        "completion_tokens": 230,
+        "total_tokens": 888,
+        "cost_usd": 0.0007724,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided document context, artificial intelligence and data engineering are presented as distinct technical domains rather than being explicitly linked or compared to one another:\n\n* **Ar"
+      },
+      {
+        "case_id": "bench_014",
+        "category": "direct_factual",
+        "stages": {
+          "query_understanding_ms": 0.7201000044005923,
+          "query_rewrite_ms": 0.025399996957276016,
+          "dense_ms": 88.30239999952028,
+          "sparse_ms": 51.65050000505289,
+          "rrf_merge_ms": 0.023099993995856494,
+          "metadata_filter_ms": 0.005399997462518513,
+          "rerank_ms": 146.14200000505662,
+          "context_build_ms": 0.1781999962986447,
+          "generation_ms": 2004.2
+        },
+        "retrieval_total_ms": 287.0,
+        "generation_ms": 2004.2,
+        "e2e_ms": 2291.2,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 653,
+        "completion_tokens": 62,
+        "total_tokens": 715,
+        "cost_usd": 0.0003509,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided document context, data engineering focuses on:\n\n* Collecting data\n* Transforming data\n* Storing data\n* Delivering reliable data\n\n*(Source: Document 6b1afb2185ac071fd145293c, Page"
+      },
+      {
+        "case_id": "bench_015",
+        "category": "insufficient_info",
+        "stages": {
+          "query_understanding_ms": 0.490699996589683,
+          "query_rewrite_ms": 0.03239999932702631,
+          "dense_ms": 73.38869999512099,
+          "sparse_ms": 51.020500002778135,
+          "rrf_merge_ms": 0.021100000594742596,
+          "metadata_filter_ms": 0.005000001692678779,
+          "rerank_ms": 148.07580000342568,
+          "context_build_ms": 0.11810000432888046,
+          "generation_ms": 2366.5
+        },
+        "retrieval_total_ms": 273.2,
+        "generation_ms": 2366.5,
+        "e2e_ms": 2639.7,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 657,
+        "completion_tokens": 115,
+        "total_tokens": 772,
+        "cost_usd": 0.0004846,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided documents, there is no information regarding the company's policy on employee holidays. The documents cover topics related to Artificial Intelligence, Data Engineering, Informati"
+      },
+      {
+        "case_id": "bench_016",
+        "category": "direct_factual",
+        "stages": {
+          "query_understanding_ms": 0.44710000656777993,
+          "query_rewrite_ms": 0.035400000342633575,
+          "dense_ms": 62.28150000242749,
+          "sparse_ms": 44.464200000220444,
+          "rrf_merge_ms": 0.022000000171829015,
+          "metadata_filter_ms": 0.00530000397702679,
+          "rerank_ms": 152.6153000013437,
+          "context_build_ms": 0.16680000408086926,
+          "generation_ms": 1942.0
+        },
+        "retrieval_total_ms": 260.0,
+        "generation_ms": 1942.0,
+        "e2e_ms": 2202.0,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 659,
+        "completion_tokens": 128,
+        "total_tokens": 787,
+        "cost_usd": 0.0005177,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided document, the first topic covered after the title is:\n\n1. **Artificial Intelligence** ([Document: 6b1afb2185ac071fd145293c, Page: 1])\n\nAccording to the document, artificial intel"
+      },
+      {
+        "case_id": "bench_017",
+        "category": "synthesis",
+        "stages": {
+          "query_understanding_ms": 0.6626999966101721,
+          "query_rewrite_ms": 0.025300003471784294,
+          "dense_ms": 59.894800004258286,
+          "sparse_ms": 42.14679999859072,
+          "rrf_merge_ms": 0.02010000025620684,
+          "metadata_filter_ms": 0.004199995601084083,
+          "rerank_ms": 157.95349999825703,
+          "context_build_ms": 0.13409999519353732,
+          "generation_ms": 2320.5
+        },
+        "retrieval_total_ms": 260.8,
+        "generation_ms": 2320.5,
+        "e2e_ms": 2581.3,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 660,
+        "completion_tokens": 155,
+        "total_tokens": 815,
+        "cost_usd": 0.0005855,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided documents, vector databases and semantic search work together in the following way:\n\n* **Vector Databases:** They store numerical representations known as embeddings [Document: 6"
+      },
+      {
+        "case_id": "bench_018",
+        "category": "direct_factual",
+        "stages": {
+          "query_understanding_ms": 0.39339999784715474,
+          "query_rewrite_ms": 0.032500000088475645,
+          "dense_ms": 58.1741999994847,
+          "sparse_ms": 44.77269999915734,
+          "rrf_merge_ms": 0.037999998312443495,
+          "metadata_filter_ms": 0.005099995178170502,
+          "rerank_ms": 150.65400000457885,
+          "context_build_ms": 0.20950000180164352,
+          "generation_ms": 3011.9
+        },
+        "retrieval_total_ms": 254.3,
+        "generation_ms": 3011.9,
+        "model_used": null,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "cost_usd": null,
+        "status": "error",
+        "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 7h3m42.47868765s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '25422s'}]}}",
+        "answer_preview": ""
+      },
+      {
+        "case_id": "bench_019",
+        "category": "direct_factual",
+        "stages": {
+          "query_understanding_ms": 0.6267999997362494,
+          "query_rewrite_ms": 0.03079999441979453,
+          "dense_ms": 65.33109999872977,
+          "sparse_ms": 41.13320000033127,
+          "rrf_merge_ms": 0.022300002456177026,
+          "metadata_filter_ms": 0.004800000169780105,
+          "rerank_ms": 147.94690000417177,
+          "context_build_ms": 0.1123000038205646,
+          "generation_ms": 3208.0
+        },
+        "retrieval_total_ms": 255.2,
+        "generation_ms": 3208.0,
+        "model_used": null,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "cost_usd": null,
+        "status": "error",
+        "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 7h3m38.126345749s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '25418s'}]}}",
+        "answer_preview": ""
+      },
+      {
+        "case_id": "bench_020",
+        "category": "synthesis",
+        "stages": {
+          "query_understanding_ms": 0.6747000006726012,
+          "query_rewrite_ms": 0.1964999974006787,
+          "dense_ms": 65.59429999470012,
+          "sparse_ms": 47.043300000950694,
+          "rrf_merge_ms": 0.018999999156221747,
+          "metadata_filter_ms": 0.0038999933167360723,
+          "rerank_ms": 151.80880000116304,
+          "context_build_ms": 0.18260000069858506,
+          "generation_ms": 3096.1
+        },
+        "retrieval_total_ms": 265.5,
+        "generation_ms": 3096.1,
+        "e2e_ms": 3361.6,
+        "model_used": "gemini-3.5-flash-lite",
+        "prompt_tokens": 658,
+        "completion_tokens": 289,
+        "total_tokens": 947,
+        "cost_usd": 0.0009199,
+        "status": "completed",
+        "error": null,
+        "answer_preview": "Based on the provided document, the three main topics discussed are Artificial Intelligence, Data Engineering, and Information Retrieval (along with a fourth topic on Multi-Tenant Architecture) [Docum"
+      }
+    ]
+  },
+  "phase3_cost": {
+    "total_prompt_tokens": 11812,
+    "total_completion_tokens": 2084,
+    "total_tokens": 13896,
+    "total_cost_usd": 0.0087536,
+    "generations_measured": 18,
+    "avg_prompt_tokens": 656.2,
+    "avg_completion_tokens": 115.8,
+    "avg_cost_usd_per_query": 0.00048631,
+    "projections": {
+      "cost_usd_per_1000_queries": 0.4863,
+      "cost_usd_per_10000_queries": 4.8631,
+      "cost_usd_per_100000_queries": 48.6311
+    },
+    "by_model": {
+      "gemini-3.5-flash-lite": {
+        "count": 18,
+        "prompt_tokens": 11812,
+        "completion_tokens": 2084,
+        "cost_usd": 0.0087536,
+        "generation_ms": {
+          "n": 18,
+          "min": 1588.7,
+          "mean": 2340.706,
+          "p50": 2234.5,
+          "p95": 3096.1,
+          "max": 3781.1
+        },
+        "pricing_usd_per_1m": {
+          "input": 0.3,
+          "output": 2.5
+        }
+      }
+    }
+  }
+}

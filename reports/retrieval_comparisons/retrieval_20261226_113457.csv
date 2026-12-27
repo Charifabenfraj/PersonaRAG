@@ -1,0 +1,7 @@
+﻿strategy,evaluation_point,precision_at_1,recall_at_1,ndcg_at_1,precision_at_3,recall_at_3,ndcg_at_3,precision_at_5,recall_at_5,ndcg_at_5,precision_at_10,recall_at_10,ndcg_at_10,mrr,execution_time_seconds
+dense_only,candidate,0.7368,0.6842,0.7368,0.3684,1.0,0.9029,0.2211,1.0,0.9029,0.1105,1.0,0.9029,0.8684,12.956
+dense_only,reranked,0.8947,0.8421,0.8947,0.3684,1.0,0.9611,0.2211,1.0,0.9611,0.1105,1.0,0.9611,0.9474,12.956
+sparse_only,candidate,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.308
+sparse_only,reranked,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,4.308
+hybrid,candidate,0.7368,0.6842,0.7368,0.3684,1.0,0.9029,0.2211,1.0,0.9029,0.1105,1.0,0.9029,0.8684,11.796
+hybrid,reranked,0.8947,0.8421,0.8947,0.3684,1.0,0.9611,0.2211,1.0,0.9611,0.1105,1.0,0.9611,0.9474,11.796

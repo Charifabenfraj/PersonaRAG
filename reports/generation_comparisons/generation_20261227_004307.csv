@@ -1,0 +1,5 @@
+﻿arm,role,temperature,max_context_tokens,completed_count,insufficient_count,error_count,citation_precision,citation_recall,citation_f1,expectation_overlap,passage_overlap,abstention_expectation_overlap,avg_generation_ms,avg_answer_length,execution_time_seconds
+temp_0.0,deterministic,0.0,3000,20,0,0,0.5526,1.0,0.7018,0.8606,0.8354,0.7857,52966.465,389,1069.344
+temp_0.2,production,0.2,3000,19,0,1,0.5278,1.0,0.6852,0.8517,0.8521,0.6714,3129.3684,360.4211,72.627
+temp_0.7,creative,0.7,3000,19,0,1,0.5556,1.0,0.7037,0.8689,0.8626,0.6714,2644.3632,398.2105,63.557
+ctx_1000,truncated_context,0.2,1000,20,0,0,0.5526,1.0,0.7018,0.8745,0.8821,0.4571,3330.005,419.7,76.615

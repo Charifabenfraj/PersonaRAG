@@ -1,0 +1,12 @@
+{
+  "evaluation": "Precision@K and Recall@K",
+  "timestamp": "2026-12-26T10:28:45.833649+00:00",
+  "benchmark_path": "D:\\Personal_projoct\\PersonaRAG\\data\\benchmarks.jsonl",
+  "benchmark_statistics": {
+    "records_loaded": 20,
+    "records_skipped": 0,
+    "duplicates_found": 0,
+    "total_lines": 20,
+    "skipped_lines": [],
+    "error": null,
+    "validation": 

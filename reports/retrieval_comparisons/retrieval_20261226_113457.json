@@ -1,0 +1,2493 @@
+{
+  "evaluation": "Retrieval Strategy Comparison",
+  "timestamp": "2026-12-26T11:34:57.390904+00:00",
+  "benchmark_path": "D:\\Personal_projoct\\PersonaRAG\\data\\benchmarks.jsonl",
+  "strategies_tested": [
+    "dense_only",
+    "sparse_only",
+    "hybrid"
+  ],
+  "evaluation_points": [
+    "candidate (pure retrieval)",
+    "reranked (end-to-end)"
+  ],
+  "relevance": "relevant_chunk_ids (production index)",
+  "read_only": true,
+  "database_writes": false,
+  "unit_validation": {
+    "all_passed": true,
+    "tests": [
+      {
+        "name": "extract_chunk_ids: order + dedupe + fallback",
+        "expected": [
+          "a",
+          "b",
+          "c"
+        ],
+        "actual": [
+          "a",
+          "b",
+          "c"
+        ],
+        "pass": true
+      },
+      {
+        "name": "P@3: 2/3",
+        "expected": 0.666667,
+        "actual": 0.666667,
+        "pass": true
+      },
+      {
+        "name": "R@2: 1 of 2",
+        "expected": 0.5,
+        "actual": 0.5,
+        "pass": true
+      },
+      {
+        "name": "RR: rank 2",
+        "expected": 0.5,
+        "actual": 0.5,
+        "pass": true
+      },
+      {
+        "name": "NDCG@2: rank 2",
+        "expected": 0.63093,
+        "actual": 0.63093,
+        "pass": true
+      },
+      {
+        "name": "DenseOnlyAdapter swallows extra kwargs",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      }
+    ]
+  },
+  "statistics": {
+    "total_cases": 20,
+    "evaluable_cases": 19,
+    "excluded_insufficient_info": 1
+  },
+  "results": [
+    {
+      "strategy": "dense_only",
+      "candidate_metrics": {
+        "macro": {
+          "precision_at_1": 0.7368,
+          "recall_at_1": 0.6842,
+          "ndcg_at_1": 0.7368,
+          "precision_at_3": 0.3684,
+          "recall_at_3": 1.0,
+          "ndcg_at_3": 0.9029,
+          "precision_at_5": 0.2211,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 0.9029,
+          "precision_at_10": 0.1105,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9029,
+          "reciprocal_rank": 0.8684
+        },
+        "per_case": [
+          {
+            "case_id": "bench_001",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_002",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_003",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_004",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_005",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_006",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_007",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.6309,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.6309,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 0.6309,
+              "reciprocal_rank": 0.5
+            }
+          },
+          {
+            "case_id": "bench_008",
+            "retrieved_count": 2,
+            "relevant_total": 2,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.5,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6667,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.4,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.2,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_009",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_010",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_011",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_012",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.6309,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.6309,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 0.6309,
+              "reciprocal_rank": 0.5
+            }
+          },
+          {
+            "case_id": "bench_013",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_014",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_016",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.6309,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.6309,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 0.6309,
+              "reciprocal_rank": 0.5
+            }
+          },
+          {
+            "case_id": "bench_017",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.6309,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.6309,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 0.6309,
+              "reciprocal_rank": 0.5
+            }
+          },
+          {
+            "case_id": "bench_018",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.6309,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.6309,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 0.6309,
+              "reciprocal_rank": 0.5
+            }
+          },
+          {
+            "case_id": "bench_019",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_020",
+            "retrieved_count": 2,
+            "relevant_total": 2,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.5,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6667,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.4,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.2,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          }
+        ]
+      },
+      "reranked_metrics": {
+        "macro": {
+          "precision_at_1": 0.8947,
+          "recall_at_1": 0.8421,
+          "ndcg_at_1": 0.8947,
+          "precision_at_3": 0.3684,
+          "recall_at_3": 1.0,
+          "ndcg_at_3": 0.9611,
+          "precision_at_5": 0.2211,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 0.9611,
+          "precision_at_10": 0.1105,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9611,
+          "reciprocal_rank": 0.9474
+        },
+        "per_case": [
+          {
+            "case_id": "bench_001",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_002",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_003",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_004",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_005",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_006",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_007",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.6309,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.6309,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 0.6309,
+              "reciprocal_rank": 0.5
+            }
+          },
+          {
+            "case_id": "bench_008",
+            "retrieved_count": 2,
+            "relevant_total": 2,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.5,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6667,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.4,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.2,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_009",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_010",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_011",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_012",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_013",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_014",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_016",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_017",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.6309,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.6309,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 0.6309,
+              "reciprocal_rank": 0.5
+            }
+          },
+          {
+            "case_id": "bench_018",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_019",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_020",
+            "retrieved_count": 2,
+            "relevant_total": 2,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.5,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6667,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.4,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.2,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          }
+        ]
+      },
+      "skipped_cases": 0,
+      "failed_cases": 0,
+      "execution_time_seconds": 12.956
+    },
+    {
+      "strategy": "sparse_only",
+      "candidate_metrics": {
+        "macro": {
+          "precision_at_1": 0.0,
+          "recall_at_1": 0.0,
+          "ndcg_at_1": 0.0,
+          "precision_at_3": 0.0,
+          "recall_at_3": 0.0,
+          "ndcg_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "ndcg_at_10": 0.0,
+          "reciprocal_rank": 0.0
+        },
+        "per_case": [
+          {
+            "case_id": "bench_001",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_002",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_003",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_004",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_005",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_006",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_007",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_008",
+            "retrieved_count": 0,
+            "relevant_total": 2,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_009",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_010",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_011",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_012",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_013",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_014",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_016",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_017",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_018",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_019",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_020",
+            "retrieved_count": 0,
+            "relevant_total": 2,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          }
+        ]
+      },
+      "reranked_metrics": {
+        "macro": {
+          "precision_at_1": 0.0,
+          "recall_at_1": 0.0,
+          "ndcg_at_1": 0.0,
+          "precision_at_3": 0.0,
+          "recall_at_3": 0.0,
+          "ndcg_at_3": 0.0,
+          "precision_at_5": 0.0,
+          "recall_at_5": 0.0,
+          "ndcg_at_5": 0.0,
+          "precision_at_10": 0.0,
+          "recall_at_10": 0.0,
+          "ndcg_at_10": 0.0,
+          "reciprocal_rank": 0.0
+        },
+        "per_case": [
+          {
+            "case_id": "bench_001",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_002",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_003",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_004",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_005",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_006",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_007",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_008",
+            "retrieved_count": 0,
+            "relevant_total": 2,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_009",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_010",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_011",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_012",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_013",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_014",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_016",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_017",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_018",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_019",
+            "retrieved_count": 0,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          },
+          {
+            "case_id": "bench_020",
+            "retrieved_count": 0,
+            "relevant_total": 2,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.0,
+              "recall_at_3": 0.0,
+              "ndcg_at_3": 0.0,
+              "precision_at_5": 0.0,
+              "recall_at_5": 0.0,
+              "ndcg_at_5": 0.0,
+              "precision_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "ndcg_at_10": 0.0,
+              "reciprocal_rank": 0.0
+            }
+          }
+        ]
+      },
+      "skipped_cases": 0,
+      "failed_cases": 0,
+      "execution_time_seconds": 4.308
+    },
+    {
+      "strategy": "hybrid",
+      "candidate_metrics": {
+        "macro": {
+          "precision_at_1": 0.7368,
+          "recall_at_1": 0.6842,
+          "ndcg_at_1": 0.7368,
+          "precision_at_3": 0.3684,
+          "recall_at_3": 1.0,
+          "ndcg_at_3": 0.9029,
+          "precision_at_5": 0.2211,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 0.9029,
+          "precision_at_10": 0.1105,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9029,
+          "reciprocal_rank": 0.8684
+        },
+        "per_case": [
+          {
+            "case_id": "bench_001",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_002",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_003",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_004",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_005",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_006",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_007",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.6309,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.6309,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 0.6309,
+              "reciprocal_rank": 0.5
+            }
+          },
+          {
+            "case_id": "bench_008",
+            "retrieved_count": 2,
+            "relevant_total": 2,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.5,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6667,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.4,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.2,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_009",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_010",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_011",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_012",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.6309,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.6309,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 0.6309,
+              "reciprocal_rank": 0.5
+            }
+          },
+          {
+            "case_id": "bench_013",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_014",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_016",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.6309,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.6309,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 0.6309,
+              "reciprocal_rank": 0.5
+            }
+          },
+          {
+            "case_id": "bench_017",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.6309,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.6309,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 0.6309,
+              "reciprocal_rank": 0.5
+            }
+          },
+          {
+            "case_id": "bench_018",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.6309,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.6309,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 0.6309,
+              "reciprocal_rank": 0.5
+            }
+          },
+          {
+            "case_id": "bench_019",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_020",
+            "retrieved_count": 2,
+            "relevant_total": 2,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.5,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6667,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.4,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.2,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          }
+        ]
+      },
+      "reranked_metrics": {
+        "macro": {
+          "precision_at_1": 0.8947,
+          "recall_at_1": 0.8421,
+          "ndcg_at_1": 0.8947,
+          "precision_at_3": 0.3684,
+          "recall_at_3": 1.0,
+          "ndcg_at_3": 0.9611,
+          "precision_at_5": 0.2211,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 0.9611,
+          "precision_at_10": 0.1105,
+          "recall_at_10": 1.0,
+          "ndcg_at_10": 0.9611,
+          "reciprocal_rank": 0.9474
+        },
+        "per_case": [
+          {
+            "case_id": "bench_001",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_002",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_003",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_004",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_005",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_006",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_007",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.6309,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.6309,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 0.6309,
+              "reciprocal_rank": 0.5
+            }
+          },
+          {
+            "case_id": "bench_008",
+            "retrieved_count": 2,
+            "relevant_total": 2,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.5,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6667,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.4,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.2,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_009",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_010",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_011",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_012",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_013",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_014",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_016",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_017",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": 0.0,
+              "ndcg_at_1": 0.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.6309,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.6309,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 0.6309,
+              "reciprocal_rank": 0.5
+            }
+          },
+          {
+            "case_id": "bench_018",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_019",
+            "retrieved_count": 2,
+            "relevant_total": 1,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.2,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.1,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          },
+          {
+            "case_id": "bench_020",
+            "retrieved_count": 2,
+            "relevant_total": 2,
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.5,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6667,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.4,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0,
+              "precision_at_10": 0.2,
+              "recall_at_10": 1.0,
+              "ndcg_at_10": 1.0,
+              "reciprocal_rank": 1.0
+            }
+          }
+        ]
+      },
+      "skipped_cases": 0,
+      "failed_cases": 0,
+      "execution_time_seconds": 11.796
+    }
+  ],
+  "best_strategy": {
+    "strategy": "dense_only",
+    "selection_metric": "candidate ndcg_at_10 (tiebreak: candidate mrr)",
+    "candidate_ndcg_at_10": 0.9029,
+    "candidate_mrr": 0.8684,
+    "reranked_ndcg_at_10": 0.9611,
+    "reranked_mrr": 0.9474
+  }
+}

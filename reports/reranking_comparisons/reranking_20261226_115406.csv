@@ -1,0 +1,7 @@
+﻿arm,role,model_name,evaluation_point,precision_at_1,recall_at_1,ndcg_at_1,precision_at_3,recall_at_3,ndcg_at_3,precision_at_5,recall_at_5,ndcg_at_5,precision_at_10,recall_at_10,ndcg_at_10,mrr,execution_time_seconds
+none,baseline,,filtered,0.7368,0.6842,0.7368,0.3684,1.0,0.9029,0.2211,1.0,0.9029,0.1105,1.0,0.9029,0.8684,6.282
+none,baseline,,reranked,0.7368,0.6842,0.7368,0.3684,1.0,0.9029,0.2211,1.0,0.9029,0.1105,1.0,0.9029,0.8684,6.282
+cross_encoder,production,cross-encoder/mmarco-mMiniLMv2-L12-H384-v1,filtered,0.7368,0.6842,0.7368,0.3684,1.0,0.9029,0.2211,1.0,0.9029,0.1105,1.0,0.9029,0.8684,7.556
+cross_encoder,production,cross-encoder/mmarco-mMiniLMv2-L12-H384-v1,reranked,0.8947,0.8421,0.8947,0.3684,1.0,0.9611,0.2211,1.0,0.9611,0.1105,1.0,0.9611,0.9474,7.556
+cross_encoder_alt,candidate,cross-encoder/ms-marco-MiniLM-L-6-v2,filtered,0.7368,0.6842,0.7368,0.3684,1.0,0.9029,0.2211,1.0,0.9029,0.1105,1.0,0.9029,0.8684,31.829
+cross_encoder_alt,candidate,cross-encoder/ms-marco-MiniLM-L-6-v2,reranked,0.7368,0.6842,0.7368,0.3684,1.0,0.9029,0.2211,1.0,0.9029,0.1105,1.0,0.9029,0.8684,31.829
