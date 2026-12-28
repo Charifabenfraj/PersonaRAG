@@ -1,5 +1,10 @@
 ﻿
+import os
+import platform
+import subprocess
+import sys
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
 
@@ -13,12 +18,69 @@ from backend.app.api.professional_profiles import (
 from backend.app.api.conversations import router as conversations_router
 from backend.app.api.questions import router as questions_router
 
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+WINDOWS = platform.system() == "Windows"
+
+
+def _start_celery_worker() -> subprocess.Popen | None:
+    """Start the Celery worker alongside the API (set CELERY_AUTOSTART=0 to skip)."""
+    if os.getenv("CELERY_AUTOSTART", "1").lower() in {"0", "false", "no"}:
+        print("Celery autostart disabled (CELERY_AUTOSTART=0).")
+        return None
+
+    cmd = [
+        sys.executable,
+        "-m",
+        "celery",
+        "-A",
+        "backend.app.core.celery_app:celery_app",
+        "worker",
+        "--pool=solo",
+        "--loglevel=info",
+    ]
+    kwargs: dict = {"cwd": str(PROJECT_ROOT)}
+    if WINDOWS:
+        # Own process group so Ctrl+C on uvicorn doesn't kill the worker
+        # directly; we terminate it explicitly on shutdown instead.
+        kwargs["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
+    else:
+        kwargs["start_new_session"] = True
+
+    try:
+        proc = subprocess.Popen(cmd, **kwargs)
+    except OSError as exc:
+        print(f"Failed to start Celery worker: {exc}")
+        return None
+
+    print(f"Celery worker started (pid={proc.pid}, pool=solo).")
+    return proc
+
+
+def _stop_celery_worker(proc: subprocess.Popen | None) -> None:
+    if proc is None or proc.poll() is not None:
+        return
+    if WINDOWS:
+        # Kill the whole tree: the worker may have leftover billiard children.
+        subprocess.run(
+            ["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+            capture_output=True,
+        )
+    else:
+        proc.terminate()
+        try:
+            proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+    print("Celery worker stopped.")
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     print("Starting PersonaRAG API...")
+    celery_proc = _start_celery_worker()
     yield
     print("Shutting down PersonaRAG API...")
+    _stop_celery_worker(celery_proc)
 
 
 app = FastAPI(

@@ -2,6 +2,7 @@
 from pathlib import Path
 
 from ai_engine.ingestion.base import BaseParser
+from ai_engine.ingestion.image_parser import ImageParser
 from ai_engine.ingestion.pdf_parser import PDFParser
 from ai_engine.ingestion.docx_parser import DOCXParser
 from ai_engine.ingestion.pptx_parser import PPTXParser
@@ -16,6 +17,11 @@ class ParserFactory:
         ".docx": DOCXParser,
         ".pptx": PPTXParser,
         ".txt": TXTParser,
+        ".png": ImageParser,
+        ".jpg": ImageParser,
+        ".jpeg": ImageParser,
+        ".webp": ImageParser,
+        ".gif": ImageParser,
     }
 
     @classmethod

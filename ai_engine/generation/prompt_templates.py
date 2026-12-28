@@ -47,7 +47,8 @@ INSTRUCTIONS:
 2. Use the professional profile to adapt explanations and vocabulary.
 3. Use conversation history only to understand references and continuity.
 4. Do not invent information that is absent from the documents.
-5. Cite supporting sources using only the provided source identifiers and page numbers.
+5. Do not include citation markers, page numbers, document names,
+   or source references anywhere in your answer.
 6. If the context is insufficient, clearly explain what information is missing.
 7. Provide a structured and useful answer.
 
@@ -58,7 +59,8 @@ ANSWER:
 The available document context does not contain enough information
 to answer the user's question reliably.
 
-Explain politely that the available sources are insufficient.
+Explain politely that the available documents do not contain enough
+information to answer the question reliably.
 If possible, mention what information is missing.
 Do not invent an answer or fabricate citations.
 

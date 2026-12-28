@@ -16,7 +16,12 @@ DocumentFileType = Literal[
     "pdf",
     "docx",
     "pptx",
-    "txt"
+    "txt",
+    "png",
+    "jpg",
+    "jpeg",
+    "webp",
+    "gif",
 ]
 
 

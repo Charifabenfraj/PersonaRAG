@@ -17,6 +17,11 @@ class DocumentService:
         "docx",
         "pptx",
         "txt",
+        "png",
+        "jpg",
+        "jpeg",
+        "webp",
+        "gif",
     }
 
     REQUIRED_DOCUMENT_FIELDS = {

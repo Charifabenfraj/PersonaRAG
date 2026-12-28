@@ -25,11 +25,12 @@ class Settings(BaseSettings):
 
     # Gemini Generation
     GEMINI_API_KEY: str | None = None
-    GEMINI_MODEL: str = "gemini-3.8-flash"
+    GEMINI_MODEL: str = "gemini-3.7-flash"
+    GEMINI_FALLBACK_MODEL: str | None = "gemini-3.1-flash-lite"
 
     # Judge Evaluation
     JUDGE_API_KEY: str | None = None
-    JUDGE_MODEL: str = "gemini-1.5-flash"
+    JUDGE_MODEL: str = "gemini-3.7-flash"
     JUDGE_PROVIDER: str = "google"
 
     # Document storage
@@ -41,7 +42,12 @@ class Settings(BaseSettings):
         ".pdf",
         ".docx",
         ".pptx",
-        ".txt"
+        ".txt",
+        ".png",
+        ".jpg",
+        ".jpeg",
+        ".webp",
+        ".gif",
     ]
 
     model_config = SettingsConfigDict(

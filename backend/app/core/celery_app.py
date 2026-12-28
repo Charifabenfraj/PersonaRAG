@@ -1,5 +1,6 @@
 
 import os
+import platform
 from pathlib import Path
 from urllib.parse import quote
 
@@ -39,5 +40,9 @@ celery_app.conf.update(
     task_track_started=True,
     result_expires=3600,
     broker_connection_retry_on_startup=True,
+    # Windows: the prefork/spawn pool crashes with WinError 6/5 (invalid
+    # handle / access denied on billiard semaphores). solo runs tasks in the
+    # main process and is reliable for local development.
+    worker_pool="solo" if platform.system() == "Windows" else "prefork",
 )
 celery_app.autodiscover_tasks(["backend.app"])

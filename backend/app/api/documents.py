@@ -11,6 +11,7 @@ from fastapi import (
     UploadFile,
     status,
 )
+from fastapi.responses import FileResponse
 
 from backend.app.api.dependencies import (
     CurrentUser,
@@ -419,6 +420,47 @@ def list_document_versions(
     return document_service.get_document_versions(
         document_id=document_id,
         tenant_id=tenant_id,
+    )
+
+
+@router.get(
+    "/{document_id}/file",
+)
+def get_document_file(
+    tenant_id: str,
+    document_id: str,
+    current_user: CurrentUser,
+    membership: TenantMembership,
+):
+    """Serve the stored file for inline preview (view what was uploaded)."""
+
+    document = document_service.get_document(
+        document_id=document_id,
+        tenant_id=tenant_id,
+    )
+
+    if document is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Document not found.",
+        )
+
+    file_path = Path(document["storage_path"]).resolve()
+
+    if (
+        not file_path.is_relative_to(document_storage.root)
+        or not file_path.is_file()
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Document file is no longer available.",
+        )
+
+    return FileResponse(
+        file_path,
+        media_type=document.get("content_type") or "application/octet-stream",
+        filename=document["original_filename"],
+        content_disposition_type="inline",
     )
 
 

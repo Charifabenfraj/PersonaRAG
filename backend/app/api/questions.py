@@ -1,4 +1,5 @@
-﻿from typing import Any, Dict, Optional
+﻿import logging
+from typing import Any, Dict, Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field, validator
@@ -13,9 +14,16 @@ from backend.app.services.professional_profile_service import (
 )
 
 from ai_engine.generation.generation_service import GenerationService
-from ai_engine.generation.gemini_service import GeminiService
+from ai_engine.generation.gemini_service import (
+    GeminiGenerationError,
+    GeminiService,
+)
 from ai_engine.generation.prompt_templates import PromptTemplates
 from ai_engine.retrieval.retrieval_pipeline import RetrievalPipeline
+from ai_engine.judge.service import JudgeService
+
+
+logger = logging.getLogger(__name__)
 
 
 router = APIRouter(
@@ -285,32 +293,28 @@ def ask_question(
             detail=str(error),
         ) from error
 
-    except Exception as error:
-        # Keep internal exception details out of the public API response.
+    except GeminiGenerationError as error:
+        # Surface quota / rate-limit / API failures instead of a bare 500.
+        logger.exception("Gemini generation failed.")
+        message = str(error)
+        if "429" in message or "RESOURCE_EXHAUSTED" in message or "quota" in message.lower():
+            raise HTTPException(
+                status_code=429,
+                detail=(
+                    "The AI model quota is exhausted. "
+                    "Please retry later or configure another Gemini API key."
+                ),
+            ) from error
+        raise HTTPException(
+            status_code=502,
+            detail="The AI model could not generate an answer. Please retry.",
+        ) from error
+
+    except Exception:
+        # Keep internal exception details out of the public API response,
+        # but log the full traceback for debugging.
+        logger.exception("Unexpected error while generating the answer.")
         raise HTTPException(
             status_code=500,
             detail="An error occurred while generating the answer.",
-        ) from error
-
-    except Exception as error:
-        # Keep internal exception details out of the public API response.
-        raise HTTPException(
-            status_code=500,
-            detail="An error occurred while generating the answer.",
-        ) from error
-
-    except HTTPException:
-        raise
-
-    except ValueError as error:
-        raise HTTPException(
-            status_code=400,
-            detail=str(error),
-        ) from error
-
-    except Exception as error:
-        # Keep internal exception details out of the public API response.
-        raise HTTPException(
-            status_code=500,
-            detail="An error occurred while generating the answer.",
-        ) from error
+        )
